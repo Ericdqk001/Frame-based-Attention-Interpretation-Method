@@ -23,6 +23,26 @@ python scripts/adapt_params.py --ssast-checkpoint path/to/SSAST-Base-Frame-400.p
 This writes `data/pretrained_params/adapted_frame_based_AST_params.pt`. The conversion
 sets the positional embeddings to zero; they stay frozen during training.
 
+### Trained checkpoint
+
+The speech-level model reported in the paper (epoch 9) is available from the
+[v1.0 release](https://github.com/Ericdqk001/Frame-based-Attention-Interpretation-Method/releases/tag/v1.0):
+[`model_weights9.pt`](https://github.com/Ericdqk001/Frame-based-Attention-Interpretation-Method/releases/download/v1.0/model_weights9.pt)
+(477 MB, MD5 `4751efee61978d3d0014dfc5f419f1d6`). It is a `state_dict` for
+`SpeechLevelAST`; loading it does not need the SSAST conversion. From the repository
+root, with `src` on the path (e.g. `PYTHONPATH=src python`):
+
+```python
+import torch
+from model.SpeechLevelAST import SpeechLevelAST
+
+model = SpeechLevelAST(
+    reinit_encoders_n_layers=3, num_layers_pl_encoder=6, params_file_path=None
+)
+model.load_state_dict(torch.load("model_weights9.pt", map_location="cpu"))
+model.eval()
+```
+
 ## Data
 
 The paper's data is not public. To train on your own data, provide:
